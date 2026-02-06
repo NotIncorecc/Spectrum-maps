@@ -13,12 +13,12 @@ export default function StudentDashboard() {
         { name: 'Timetable', icon: 'calendar', route: '/(student)/timetable', color: '#f1c40f' },
         { name: 'Notes', icon: 'book.fill', route: '/(student)/resources', color: '#9b59b6' },
         { name: 'Circulars', icon: 'doc.text.fill', route: '/(student)/circulars', color: '#3498db' },
-        { name: 'Transcripts', icon: 'list.bullet.clipboard.fill', route: '/(student)/resources', color: 'rgba(255,255,255,0.8)' }, // Placeholder route
+        { name: 'Transcripts', icon: 'list.bullet.clipboard.fill', route: '/(student)/resources', color: '#2ecc71' },
     ];
 
     return (
         <LinearGradient
-            colors={['#A8E6CF', '#DCEDC1', '#2C3E50']}
+            colors={['#141E30', '#243B55']} // Deep Navy Gradient
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.container}
@@ -34,20 +34,18 @@ export default function StudentDashboard() {
                 {/* Attendance Card */}
                 <View style={styles.attendanceCard}>
                     <LinearGradient
-                        colors={['rgba(46, 204, 113, 0.8)', 'rgba(52, 152, 219, 0.8)']}
+                        colors={['#243B55', '#141E30']}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
                         style={styles.attendanceGradient}
                     >
                         <View style={styles.attendanceRow}>
-                            {/* User Info (Left if needed, but per design usually distinct) - Modified to match image structure better */}
-
                             {/* Circular Progress (Mocked) */}
                             <View style={styles.progressContainer}>
                                 <View style={styles.circle}>
                                     <ThemedText style={styles.percentageText}>92%</ThemedText>
                                     <ThemedText style={styles.attendanceLabel}>Attendance</ThemedText>
-                                    <IconSymbol name="checkmark.circle.fill" size={20} color="#fff" />
+                                    <IconSymbol name="checkmark.circle.fill" size={20} color="#22d3ee" />
                                 </View>
                             </View>
 
@@ -62,7 +60,7 @@ export default function StudentDashboard() {
                                     <ThemedText style={styles.academicText}>ECE • Sem 6 • CGPA: 8.9</ThemedText>
                                 </View>
                                 <TouchableOpacity>
-                                    <IconSymbol name="chevron.right" size={24} color="white" />
+                                    <IconSymbol name="chevron.right" size={24} color="#D1D5DB" />
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -74,12 +72,12 @@ export default function StudentDashboard() {
                     <View style={styles.cardHeader}>
                         <ThemedText style={styles.cardTitle}>TODAY</ThemedText>
                         <TouchableOpacity>
-                            <IconSymbol name="list.bullet.clipboard.fill" size={20} color="white" />
+                            <IconSymbol name="list.bullet.clipboard.fill" size={20} color="#D1D5DB" />
                         </TouchableOpacity>
                     </View>
 
                     <View style={styles.scheduleItem}>
-                        <IconSymbol name="book.fill" size={20} color="#fff" style={styles.scheduleIcon} />
+                        <IconSymbol name="book.fill" size={20} color="#22d3ee" style={styles.scheduleIcon} />
                         <View>
                             <ThemedText style={styles.scheduleTitle}>Organic Chem Lab</ThemedText>
                             <ThemedText style={styles.scheduleTime}>11:50 AM</ThemedText>
@@ -87,7 +85,7 @@ export default function StudentDashboard() {
                     </View>
                     <View style={styles.separator} />
                     <View style={styles.scheduleItem}>
-                        <IconSymbol name="chevron.left.forwardslash.chevron.right" size={20} color="#fff" style={styles.scheduleIcon} />
+                        <IconSymbol name="chevron.left.forwardslash.chevron.right" size={20} color="#34d399" style={styles.scheduleIcon} />
                         <View>
                             <ThemedText style={styles.scheduleTitle}>Calculus I</ThemedText>
                             <ThemedText style={styles.scheduleTime}>2:30 PM</ThemedText>
@@ -95,7 +93,7 @@ export default function StudentDashboard() {
                     </View>
                     <View style={styles.separator} />
                     <View style={styles.scheduleItem}>
-                        <IconSymbol name="calendar" size={20} color="#fff" style={styles.scheduleIcon} />
+                        <IconSymbol name="calendar" size={20} color="#a78bfa" style={styles.scheduleIcon} />
                         <View>
                             <ThemedText style={styles.scheduleTitle}>Study Group</ThemedText>
                             <ThemedText style={styles.scheduleTime}>4:00 PM</ThemedText>
@@ -138,7 +136,7 @@ const styles = StyleSheet.create({
     headerTitle: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#2c3e50',
+        color: '#D1D5DB', // Light Gray
         letterSpacing: 2,
     },
     headerSubtitle: {
@@ -147,13 +145,10 @@ const styles = StyleSheet.create({
         color: '#fff',
         marginTop: 5,
         textAlign: 'center',
-        textShadowColor: 'rgba(0,0,0,0.2)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
     },
     headerTagline: {
         fontSize: 14,
-        color: 'rgba(255,255,255,0.8)',
+        color: '#9CA3AF',
         marginTop: 5,
     },
     attendanceCard: {
@@ -165,6 +160,8 @@ const styles = StyleSheet.create({
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 5,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     attendanceGradient: {
         padding: 25,
@@ -183,11 +180,11 @@ const styles = StyleSheet.create({
         height: 120,
         borderRadius: 60,
         borderWidth: 8,
-        borderColor: 'rgba(255,255,255,0.3)',
+        borderColor: 'rgba(255,255,255,0.05)',
         justifyContent: 'center',
         alignItems: 'center',
-        borderTopColor: '#fff',
-        borderRightColor: '#fff',
+        borderTopColor: '#22d3ee', // Cyan
+        borderRightColor: '#22d3ee',
     },
     percentageText: {
         fontSize: 32,
@@ -196,7 +193,7 @@ const styles = StyleSheet.create({
     },
     attendanceLabel: {
         fontSize: 12,
-        color: 'rgba(255,255,255,0.9)',
+        color: '#D1D5DB',
     },
     profileSection: {
         alignItems: 'center',
@@ -207,7 +204,7 @@ const styles = StyleSheet.create({
         borderRadius: 30,
         marginBottom: 10,
         borderWidth: 2,
-        borderColor: 'white',
+        borderColor: '#22d3ee',
         overflow: 'hidden',
     },
     avatarImage: {
@@ -221,24 +218,26 @@ const styles = StyleSheet.create({
         marginBottom: 2,
     },
     academicBadge: {
-        backgroundColor: 'rgba(255,255,255,0.2)',
+        backgroundColor: 'rgba(255,255,255,0.1)',
         paddingHorizontal: 8,
         paddingVertical: 2,
         borderRadius: 10,
         marginBottom: 5,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     academicText: {
-        color: 'rgba(255,255,255,0.9)',
+        color: '#D1D5DB',
         fontSize: 10,
         fontWeight: '600',
     },
     glassCard: {
-        backgroundColor: 'rgba(255, 255, 255, 0.2)',
+        backgroundColor: '#1F2937', // Dark Gray
         borderRadius: 20,
         padding: 20,
         marginBottom: 20,
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.3)',
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     cardHeader: {
         flexDirection: 'row',
@@ -259,7 +258,7 @@ const styles = StyleSheet.create({
     },
     scheduleIcon: {
         marginRight: 15,
-        opacity: 0.9,
+        opacity: 1,
     },
     scheduleTitle: {
         color: '#fff',
@@ -267,19 +266,19 @@ const styles = StyleSheet.create({
         fontSize: 16,
     },
     scheduleTime: {
-        color: 'rgba(255,255,255,0.8)',
+        color: '#9CA3AF',
         fontSize: 12,
     },
     separator: {
         height: 1,
-        backgroundColor: 'rgba(255,255,255,0.2)',
+        backgroundColor: 'rgba(255,255,255,0.05)',
         marginVertical: 5,
     },
     bottomNavContainer: {
         marginTop: 10,
     },
     navButton: {
-        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+        backgroundColor: '#1F2937',
         borderRadius: 15,
         padding: 5,
         paddingHorizontal: 15,
@@ -287,6 +286,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         height: 60,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.1)',
     },
     navIconContainer: {
         width: 40,
@@ -297,7 +298,7 @@ const styles = StyleSheet.create({
         marginRight: 15,
     },
     navText: {
-        color: '#333',
+        color: '#fff',
         fontWeight: '600',
         fontSize: 16,
     },

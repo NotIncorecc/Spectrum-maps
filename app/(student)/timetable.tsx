@@ -26,24 +26,24 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 
 const SCREEN_DATA: ScheduleData = {
     'Mon': [
-        { id: '1', subject: 'Computer Networks', time: '09:00 AM', duration: '1h', location: 'LH-102', status: 'scheduled', eventType: 'none', color: '#3498db' },
+        { id: '1', subject: 'Computer Networks', time: '09:00 AM', duration: '1h', location: 'LH-102', status: 'scheduled', eventType: 'none', color: '#22d3ee' },
         { id: '2', subject: 'Database Systems', time: '10:15 AM', duration: '1h', location: 'LH-105', status: 'cancelled', eventType: 'none', color: '#e74c3c' },
-        { id: '3', subject: 'Cloud Computing', time: '01:00 PM', duration: '2h', location: 'Lab-3', status: 'scheduled', eventType: 'assignment', eventDescription: 'Lab Report Due', color: '#9b59b6' },
+        { id: '3', subject: 'Cloud Computing', time: '01:00 PM', duration: '2h', location: 'Lab-3', status: 'scheduled', eventType: 'assignment', eventDescription: 'Lab Report Due', color: '#a78bfa' },
     ],
     'Tue': [
-        { id: '4', subject: 'Operating Systems', time: '09:00 AM', duration: '1.5h', location: 'LH-201', status: 'scheduled', eventType: 'test', eventDescription: 'Mid-term Exam', color: '#e67e22' },
-        { id: '5', subject: 'Software Eng.', time: '11:00 AM', duration: '1h', location: 'LH-101', status: 'scheduled', eventType: 'none', color: '#2ecc71' },
-        { id: '6', subject: 'Mobile Dev', time: '02:00 PM', duration: '2h', location: 'Lab-1', status: 'scheduled', eventType: 'presentation', eventDescription: 'Project Pitch', color: '#f1c40f' },
+        { id: '4', subject: 'Operating Systems', time: '09:00 AM', duration: '1.5h', location: 'LH-201', status: 'scheduled', eventType: 'test', eventDescription: 'Class Test', color: '#f97316' },
+        { id: '5', subject: 'Software Eng.', time: '11:00 AM', duration: '1h', location: 'LH-101', status: 'scheduled', eventType: 'none', color: '#34d399' },
+        { id: '6', subject: 'Mobile Dev', time: '02:00 PM', duration: '2h', location: 'Lab-1', status: 'scheduled', eventType: 'presentation', eventDescription: 'Project Pitch', color: '#facc15' },
     ],
     'Wed': [
-        { id: '7', subject: 'Data Structures', time: '10:00 AM', duration: '1.5h', location: 'LH-104', status: 'scheduled', eventType: 'none', color: '#1abc9c' },
-        { id: '8', subject: 'Algorithms', time: '01:30 PM', duration: '1.5h', location: 'LH-104', status: 'scheduled', eventType: 'none', color: '#34495e' },
+        { id: '7', subject: 'Data Structures', time: '10:00 AM', duration: '1.5h', location: 'LH-104', status: 'scheduled', eventType: 'none', color: '#2dd4bf' },
+        { id: '8', subject: 'Algorithms', time: '01:30 PM', duration: '1.5h', location: 'LH-104', status: 'scheduled', eventType: 'none', color: '#60a5fa' },
     ],
     'Thu': [
-        { id: '9', subject: 'AI Ethics', time: '09:00 AM', duration: '1h', location: 'Online', status: 'scheduled', eventType: 'none', color: '#95a5a6' },
+        { id: '9', subject: 'AI Ethics', time: '09:00 AM', duration: '1h', location: 'Online', status: 'scheduled', eventType: 'none', color: '#94a3b8' },
     ],
     'Fri': [
-        { id: '10', subject: 'Project Review', time: '10:00 AM', duration: '3h', location: 'Conf Room A', status: 'scheduled', eventType: 'none', color: '#3498db' },
+        { id: '10', subject: 'Project Review', time: '10:00 AM', duration: '3h', location: 'Conf Room A', status: 'scheduled', eventType: 'none', color: '#38bdf8' },
     ]
 };
 
@@ -63,16 +63,16 @@ export default function TimetableScreen() {
 
     const getEventColor = (type: EventType, defaultColor: string) => {
         switch (type) {
-            case 'test': return '#e74c3c';
-            case 'assignment': return '#e67e22';
-            case 'presentation': return '#9b59b6';
+            case 'test': return '#ef4444'; // Red-500
+            case 'assignment': return '#f97316'; // Orange-500
+            case 'presentation': return '#d946ef'; // Fuchsia-500
             default: return defaultColor;
         }
     };
 
     return (
         <LinearGradient
-            colors={['#A8E6CF', '#DCEDC1', '#2C3E50']}
+            colors={['#141E30', '#243B55']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.container}
@@ -107,7 +107,7 @@ export default function TimetableScreen() {
                     currentSchedule.map((item) => (
                         <View key={item.id} style={[styles.card, item.status === 'cancelled' && styles.cardCancelled]}>
                             {/* Status Indicator Bar */}
-                            <View style={[styles.indicatorBar, { backgroundColor: item.status === 'cancelled' ? '#95a5a6' : getEventColor(item.eventType, item.color) }]} />
+                            <View style={[styles.indicatorBar, { backgroundColor: item.status === 'cancelled' ? '#64748b' : getEventColor(item.eventType, item.color) }]} />
 
                             <View style={styles.cardContent}>
                                 <View style={styles.cardHeader}>
@@ -122,20 +122,20 @@ export default function TimetableScreen() {
                                 </View>
 
                                 <View style={styles.detailsRow}>
-                                    <IconSymbol name="calendar" size={16} color="rgba(255,255,255,0.7)" />
+                                    <IconSymbol name="calendar" size={16} color="#9CA3AF" />
                                     <ThemedText style={styles.detailText}>{item.time} ({item.duration})</ThemedText>
                                 </View>
 
                                 <View style={styles.detailsRow}>
-                                    <IconSymbol name="house.fill" size={16} color="rgba(255,255,255,0.7)" />
+                                    <IconSymbol name="house.fill" size={16} color="#9CA3AF" />
                                     <ThemedText style={styles.detailText}>{item.location}</ThemedText>
                                 </View>
 
                                 {/* Event Section */}
                                 {item.eventType !== 'none' && item.status !== 'cancelled' && (
-                                    <View style={[styles.eventContainer, { backgroundColor: getEventColor(item.eventType, 'rgba(255,255,255,0.2)') }]}>
-                                        <IconSymbol name={getEventIcon(item.eventType) as any} size={16} color="#fff" />
-                                        <ThemedText style={styles.eventText}>
+                                    <View style={[styles.eventContainer, { backgroundColor: getEventColor(item.eventType, '#1e293b') + '40', borderColor: getEventColor(item.eventType, '#333'), borderWidth: 1 }]}>
+                                        <IconSymbol name={getEventIcon(item.eventType) as any} size={16} color={getEventColor(item.eventType, '#fff')} />
+                                        <ThemedText style={[styles.eventText, { color: getEventColor(item.eventType, '#fff') }]}>
                                             {item.eventType.toUpperCase()}: {item.eventDescription}
                                         </ThemedText>
                                     </View>
@@ -163,12 +163,9 @@ const styles = StyleSheet.create({
         fontSize: 28,
         color: '#fff',
         fontWeight: 'bold',
-        textShadowColor: 'rgba(0,0,0,0.2)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
     },
     headerSubtitle: {
-        color: 'rgba(255,255,255,0.8)',
+        color: '#9CA3AF',
         marginTop: 5,
     },
     daySelectorContainer: {
@@ -182,36 +179,37 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
         paddingHorizontal: 20,
         borderRadius: 20,
-        backgroundColor: 'rgba(255,255,255,0.3)',
+        backgroundColor: '#1F2937',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.4)',
+        borderColor: '#374151',
     },
     dayButtonActive: {
-        backgroundColor: '#fff',
-        borderColor: '#fff',
+        backgroundColor: '#22d3ee',
+        borderColor: '#22d3ee',
     },
     dayText: {
         fontWeight: '600',
-        color: 'rgba(255,255,255,0.9)',
+        color: '#9CA3AF',
     },
     dayTextActive: {
-        color: '#2c3e50',
+        color: '#0f172a',
     },
     listContent: {
         padding: 20,
         paddingBottom: 40,
     },
     card: {
-        backgroundColor: 'rgba(255,255,255,0.15)',
+        backgroundColor: '#1E293B',
         borderRadius: 15,
         marginBottom: 15,
         flexDirection: 'row',
         overflow: 'hidden',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.2)',
+        borderColor: '#334155',
     },
     cardCancelled: {
-        backgroundColor: 'rgba(0,0,0,0.2)',
+        backgroundColor: '#0f172a',
+        borderColor: '#1e293b',
     },
     indicatorBar: {
         width: 6,
@@ -235,10 +233,10 @@ const styles = StyleSheet.create({
     },
     textCancelled: {
         textDecorationLine: 'line-through',
-        color: 'rgba(255,255,255,0.5)',
+        color: '#64748b',
     },
     cancelledBadge: {
-        backgroundColor: '#e74c3c',
+        backgroundColor: '#ef4444',
         paddingHorizontal: 8,
         paddingVertical: 4,
         borderRadius: 4,
@@ -256,7 +254,7 @@ const styles = StyleSheet.create({
         gap: 8,
     },
     detailText: {
-        color: 'rgba(255,255,255,0.8)',
+        color: '#D1D5DB',
         fontSize: 14,
     },
     eventContainer: {
@@ -270,14 +268,13 @@ const styles = StyleSheet.create({
     eventText: {
         fontWeight: 'bold',
         fontSize: 13,
-        color: '#fff',
     },
     emptyState: {
         alignItems: 'center',
         marginTop: 50,
     },
     emptyText: {
-        color: 'rgba(255,255,255,0.7)',
+        color: '#9CA3AF',
         fontSize: 16,
     }
 });

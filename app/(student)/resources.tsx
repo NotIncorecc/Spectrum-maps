@@ -38,7 +38,7 @@ export default function ResourcesScreen() {
 
     return (
         <LinearGradient
-            colors={['#A8E6CF', '#DCEDC1', '#2C3E50']}
+            colors={['#141E30', '#243B55']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.container}
@@ -59,7 +59,7 @@ export default function ResourcesScreen() {
                             <IconSymbol
                                 name="chevron.right"
                                 size={20}
-                                color="#fff"
+                                color="#D1D5DB"
                                 style={{ transform: [{ rotate: expandedSubject === group.subject ? '90deg' : '0deg' }] }}
                             />
                         </TouchableOpacity>
@@ -69,14 +69,13 @@ export default function ResourcesScreen() {
                                 {group.items.map((item) => (
                                     <TouchableOpacity key={item.id} style={styles.itemRow}>
                                         <View style={styles.itemIcon}>
-                                            <IconSymbol name="doc.text.fill" size={20} color="#2c3e50" />
+                                            <IconSymbol name="doc.text.fill" size={20} color="#1F2937" />
                                         </View>
                                         <View style={styles.itemInfo}>
                                             <ThemedText style={styles.itemName}>{item.name}</ThemedText>
                                             <ThemedText style={styles.itemType}>{item.type}</ThemedText>
                                         </View>
-                                        <IconSymbol name="paperplane.fill" size={20} color="rgba(255,255,255,0.6)" />
-                                        {/* Using paperplane as 'download' placeholder since actual download icon might vary in mapping */}
+                                        <IconSymbol name="paperplane.fill" size={20} color="#22d3ee" />
                                     </TouchableOpacity>
                                 ))}
                             </View>
@@ -102,12 +101,9 @@ const styles = StyleSheet.create({
         fontSize: 28,
         color: '#fff',
         fontWeight: 'bold',
-        textShadowColor: 'rgba(0,0,0,0.2)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
     },
     headerSubtitle: {
-        color: 'rgba(255,255,255,0.8)',
+        color: '#9CA3AF',
         marginTop: 5,
     },
     listContainer: {
@@ -115,16 +111,18 @@ const styles = StyleSheet.create({
     },
     groupContainer: {
         marginBottom: 15,
-        backgroundColor: 'rgba(255,255,255,0.1)',
+        backgroundColor: '#1E293B',
         borderRadius: 12,
         overflow: 'hidden',
+        borderWidth: 1,
+        borderColor: '#334155',
     },
     groupHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: 20,
-        backgroundColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: '#1e293b',
     },
     groupTitle: {
         color: '#fff',
@@ -132,19 +130,22 @@ const styles = StyleSheet.create({
     },
     itemsList: {
         padding: 10,
+        backgroundColor: '#0f172a',
     },
     itemRow: {
         flexDirection: 'row',
         alignItems: 'center',
         padding: 15,
-        backgroundColor: 'rgba(255,255,255,0.2)',
+        backgroundColor: '#1e293b',
         borderRadius: 10,
         marginBottom: 8,
+        borderWidth: 1,
+        borderColor: '#334155',
     },
     itemIcon: {
         width: 40,
         height: 40,
-        backgroundColor: '#fff',
+        backgroundColor: '#cbd5e1',
         borderRadius: 8,
         justifyContent: 'center',
         alignItems: 'center',
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
     },
     itemType: {
-        color: 'rgba(255,255,255,0.7)',
+        color: '#94a3b8',
         fontSize: 12,
         fontWeight: 'bold',
     }

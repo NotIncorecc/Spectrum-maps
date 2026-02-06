@@ -60,10 +60,10 @@ export default function AttendanceScreen() {
         const totalClasses = item.lectureTotal + item.labTotal;
         const totalAttended = item.lectureAttended + item.labAttended;
 
-        if (totalClasses === 0) return 'rgba(255,255,255,0.05)';
-        if (totalAttended === 0) return 'rgba(231, 76, 60, 0.4)'; // Red 
-        if (totalAttended === totalClasses) return 'rgba(46, 204, 113, 0.4)'; // Green 
-        return 'rgba(241, 196, 15, 0.4)'; // Yellow
+        if (totalClasses === 0) return '#1F2937'; // Dark Slate (No class)
+        if (totalAttended === 0) return '#991B1B'; // Dark Red
+        if (totalAttended === totalClasses) return '#065F46'; // Dark Green
+        return '#92400E'; // Dark Yellow/Amber
     };
 
     const getEncodedString = (item: DailyAttendance) => {
@@ -77,7 +77,7 @@ export default function AttendanceScreen() {
 
     return (
         <LinearGradient
-            colors={['#A8E6CF', '#DCEDC1', '#2C3E50']}
+            colors={['#141E30', '#243B55']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.container}
@@ -88,16 +88,11 @@ export default function AttendanceScreen() {
                 {/* Month Switcher */}
                 <View style={styles.monthSwitcher}>
                     <TouchableOpacity onPress={handlePrevMonth} style={styles.arrowButton}>
-                        <IconSymbol name="chevron.left.forwardslash.chevron.right" size={20} color="#fff" style={{ transform: [{ rotate: '180deg' }] }} />
-                        {/* Using code icon as placeholder for arrow if standard arrow not mapped, but 'chevron.left' check needed. 
-                     Checking MAPPING: 'chevron.right' is mapped. Let's use chevron.right with rotation for left, or just text < if simpler?
-                     MAPPING has 'chevron.right': 'chevron-right'.
-                     Let's use chevron.right and rotate it 180deg for left.
-                  */}
+                        <IconSymbol name="chevron.left.forwardslash.chevron.right" size={20} color="#38bdf8" style={{ transform: [{ rotate: '180deg' }] }} />
                     </TouchableOpacity>
                     <ThemedText style={styles.monthText}>{MONTHS[currentMonthIndex]} 2023</ThemedText>
                     <TouchableOpacity onPress={handleNextMonth} style={styles.arrowButton}>
-                        <IconSymbol name="chevron.right" size={24} color="#fff" />
+                        <IconSymbol name="chevron.right" size={24} color="#38bdf8" />
                     </TouchableOpacity>
                 </View>
             </View>
@@ -147,17 +142,16 @@ const styles = StyleSheet.create({
         color: '#fff',
         fontWeight: 'bold',
         marginBottom: 15,
-        textShadowColor: 'rgba(0,0,0,0.2)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
     },
     monthSwitcher: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: 'rgba(255,255,255,0.2)',
+        backgroundColor: '#1F2937',
         borderRadius: 20,
         paddingHorizontal: 10,
         paddingVertical: 5,
+        borderWidth: 1,
+        borderColor: '#374151',
     },
     arrowButton: {
         padding: 10,
@@ -165,7 +159,7 @@ const styles = StyleSheet.create({
     monthText: {
         fontSize: 18,
         fontWeight: '600',
-        color: '#fff',
+        color: '#E2E8F0',
         width: 140,
         textAlign: 'center',
     },
@@ -173,12 +167,12 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         paddingHorizontal: 20,
         paddingVertical: 10,
-        backgroundColor: 'rgba(0,0,0,0.1)',
+        backgroundColor: '#0f172a',
         borderTopWidth: 1,
-        borderTopColor: 'rgba(255,255,255,0.1)',
+        borderTopColor: '#1e293b',
     },
     columnHeader: {
-        color: 'rgba(255,255,255,0.8)',
+        color: '#94a3b8',
         fontSize: 12,
         textTransform: 'uppercase',
         fontWeight: 'bold',
@@ -192,7 +186,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         paddingVertical: 12,
         borderBottomWidth: 1,
-        borderBottomColor: 'rgba(255,255,255,0.05)',
+        borderBottomColor: '#334155',
+        marginBottom: 5,
+        borderRadius: 8,
     },
     colDate: {
         width: 60,
@@ -211,7 +207,7 @@ const styles = StyleSheet.create({
     },
     dayNameText: {
         fontSize: 10,
-        color: 'rgba(255,255,255,0.8)',
+        color: '#cbd5e1',
         textTransform: 'uppercase',
     },
     statusText: {
@@ -220,6 +216,6 @@ const styles = StyleSheet.create({
         fontWeight: '500',
     },
     textDim: {
-        color: 'rgba(255,255,255,0.4)',
+        color: '#64748b',
     }
 });

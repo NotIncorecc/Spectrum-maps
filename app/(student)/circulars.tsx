@@ -22,7 +22,7 @@ export default function CircularsScreen() {
 
     return (
         <LinearGradient
-            colors={['#A8E6CF', '#DCEDC1', '#2C3E50']}
+            colors={['#141E30', '#243B55']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.container}
@@ -48,7 +48,7 @@ export default function CircularsScreen() {
                 {filteredData.map((item) => (
                     <View key={item.id} style={styles.card}>
                         <View style={styles.cardHeader}>
-                            <View style={[styles.badge, { backgroundColor: item.type === 'General' ? '#3498db' : '#e67e22' }]}>
+                            <View style={[styles.badge, { backgroundColor: item.type === 'General' ? '#0ea5e9' : '#f97316' }]}>
                                 <ThemedText style={styles.badgeText}>{item.type}</ThemedText>
                             </View>
                             <ThemedText style={styles.dateText}>{item.date}</ThemedText>
@@ -58,7 +58,7 @@ export default function CircularsScreen() {
 
                         <TouchableOpacity style={styles.readMore}>
                             <ThemedText style={styles.readMoreText}>Read More</ThemedText>
-                            <IconSymbol name="chevron.right" size={16} color="#A8E6CF" />
+                            <IconSymbol name="chevron.right" size={16} color="#22d3ee" />
                         </TouchableOpacity>
                     </View>
                 ))}
@@ -81,9 +81,6 @@ const styles = StyleSheet.create({
         fontSize: 28,
         color: '#fff',
         fontWeight: 'bold',
-        textShadowColor: 'rgba(0,0,0,0.2)',
-        textShadowOffset: { width: 1, height: 1 },
-        textShadowRadius: 3,
     },
     filterContainer: {
         flexDirection: 'row',
@@ -95,31 +92,31 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         paddingHorizontal: 20,
         borderRadius: 20,
-        backgroundColor: 'rgba(255,255,255,0.2)',
+        backgroundColor: '#1F2937',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.3)',
+        borderColor: '#374151',
     },
     filterButtonActive: {
-        backgroundColor: '#fff',
-        borderColor: '#fff',
+        backgroundColor: '#22d3ee',
+        borderColor: '#22d3ee',
     },
     filterText: {
-        color: 'rgba(255,255,255,0.8)',
+        color: '#9CA3AF',
         fontWeight: '600',
     },
     filterTextActive: {
-        color: '#2c3e50',
+        color: '#0f172a',
     },
     listContainer: {
         padding: 20,
     },
     card: {
-        backgroundColor: 'rgba(255,255,255,0.15)',
+        backgroundColor: '#1E293B',
         borderRadius: 15,
         padding: 20,
         marginBottom: 15,
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.2)',
+        borderColor: '#334155',
     },
     cardHeader: {
         flexDirection: 'row',
@@ -139,7 +136,7 @@ const styles = StyleSheet.create({
         textTransform: 'uppercase',
     },
     dateText: {
-        color: 'rgba(255,255,255,0.6)',
+        color: '#94a3b8',
         fontSize: 12,
     },
     titleText: {
@@ -149,7 +146,7 @@ const styles = StyleSheet.create({
         marginBottom: 5,
     },
     excerptText: {
-        color: 'rgba(255,255,255,0.8)',
+        color: '#D1D5DB',
         fontSize: 14,
         marginBottom: 15,
     },
@@ -159,7 +156,7 @@ const styles = StyleSheet.create({
         gap: 5,
     },
     readMoreText: {
-        color: '#A8E6CF',
+        color: '#22d3ee',
         fontWeight: 'bold',
     }
 });
