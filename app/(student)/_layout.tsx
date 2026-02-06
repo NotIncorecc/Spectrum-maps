@@ -40,6 +40,13 @@ export default function StudentLayout() {
                 }}
             />
             <Tabs.Screen
+                name="discovery"
+                options={{
+                    title: 'Discovery',
+                    tabBarIcon: ({ color }) => <IconSymbol size={28} name="safari.fill" color={color} />, // SF Symbol 'safari' acts as compass/discovery
+                }}
+            />
+            <Tabs.Screen
                 name="attendance"
                 options={{
                     title: 'Attendance',
