@@ -56,27 +56,30 @@ export default function TimetableScreen() {
         switch (type) {
             case 'test': return 'doc.text.fill';
             case 'assignment': return 'paperplane.fill';
-            case 'presentation': return 'list.bullet.clipboard.fill'; // closest match for now
+            case 'presentation': return 'list.bullet.clipboard.fill';
             default: return 'book.fill';
         }
     };
 
     const getEventColor = (type: EventType, defaultColor: string) => {
         switch (type) {
-            case 'test': return '#e74c3c'; // Red for exams
-            case 'assignment': return '#e67e22'; // Orange for assignments
-            case 'presentation': return '#9b59b6'; // Purple for presentations
+            case 'test': return '#e74c3c';
+            case 'assignment': return '#e67e22';
+            case 'presentation': return '#9b59b6';
             default: return defaultColor;
         }
     };
 
     return (
         <LinearGradient
-            colors={['#f6f9fc', '#ecf0f1', '#bdc3c7']}
+            colors={['#A8E6CF', '#DCEDC1', '#2C3E50']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={styles.container}
         >
             <View style={styles.header}>
                 <ThemedText type="title" style={styles.headerTitle}>Weekly Schedule</ThemedText>
+                <ThemedText style={styles.headerSubtitle}>Stay on top of your classes</ThemedText>
             </View>
 
             {/* Day Selector */}
@@ -98,7 +101,7 @@ export default function TimetableScreen() {
             <ScrollView contentContainerStyle={styles.listContent}>
                 {currentSchedule.length === 0 ? (
                     <View style={styles.emptyState}>
-                        <ThemedText>No classes scheduled for this day.</ThemedText>
+                        <ThemedText style={styles.emptyText}>No classes scheduled for this day.</ThemedText>
                     </View>
                 ) : (
                     currentSchedule.map((item) => (
@@ -119,20 +122,20 @@ export default function TimetableScreen() {
                                 </View>
 
                                 <View style={styles.detailsRow}>
-                                    <IconSymbol name="calendar" size={16} color="#7f8c8d" />
+                                    <IconSymbol name="calendar" size={16} color="rgba(255,255,255,0.7)" />
                                     <ThemedText style={styles.detailText}>{item.time} ({item.duration})</ThemedText>
                                 </View>
 
                                 <View style={styles.detailsRow}>
-                                    <IconSymbol name="house.fill" size={16} color="#7f8c8d" />
+                                    <IconSymbol name="house.fill" size={16} color="rgba(255,255,255,0.7)" />
                                     <ThemedText style={styles.detailText}>{item.location}</ThemedText>
                                 </View>
 
                                 {/* Event Section */}
                                 {item.eventType !== 'none' && item.status !== 'cancelled' && (
-                                    <View style={[styles.eventContainer, { backgroundColor: getEventColor(item.eventType, 'transparent') + '20' }]}>
-                                        <IconSymbol name={getEventIcon(item.eventType) as any} size={16} color={getEventColor(item.eventType, '#333')} />
-                                        <ThemedText style={[styles.eventText, { color: getEventColor(item.eventType, '#333') }]}>
+                                    <View style={[styles.eventContainer, { backgroundColor: getEventColor(item.eventType, 'rgba(255,255,255,0.2)') }]}>
+                                        <IconSymbol name={getEventIcon(item.eventType) as any} size={16} color="#fff" />
+                                        <ThemedText style={styles.eventText}>
                                             {item.eventType.toUpperCase()}: {item.eventDescription}
                                         </ThemedText>
                                     </View>
@@ -154,10 +157,19 @@ const styles = StyleSheet.create({
         paddingTop: 60,
         paddingHorizontal: 20,
         paddingBottom: 20,
-        backgroundColor: 'transparent',
+        alignItems: 'center',
     },
     headerTitle: {
         fontSize: 28,
+        color: '#fff',
+        fontWeight: 'bold',
+        textShadowColor: 'rgba(0,0,0,0.2)',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 3,
+    },
+    headerSubtitle: {
+        color: 'rgba(255,255,255,0.8)',
+        marginTop: 5,
     },
     daySelectorContainer: {
         marginBottom: 10,
@@ -170,40 +182,36 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
         paddingHorizontal: 20,
         borderRadius: 20,
-        backgroundColor: 'rgba(255,255,255,0.7)',
+        backgroundColor: 'rgba(255,255,255,0.3)',
         borderWidth: 1,
-        borderColor: 'rgba(0,0,0,0.05)',
+        borderColor: 'rgba(255,255,255,0.4)',
     },
     dayButtonActive: {
-        backgroundColor: '#2c3e50',
-        borderColor: '#2c3e50',
+        backgroundColor: '#fff',
+        borderColor: '#fff',
     },
     dayText: {
         fontWeight: '600',
-        color: '#7f8c8d',
+        color: 'rgba(255,255,255,0.9)',
     },
     dayTextActive: {
-        color: '#fff',
+        color: '#2c3e50',
     },
     listContent: {
         padding: 20,
         paddingBottom: 40,
     },
     card: {
-        backgroundColor: 'white',
-        borderRadius: 12,
+        backgroundColor: 'rgba(255,255,255,0.15)',
+        borderRadius: 15,
         marginBottom: 15,
         flexDirection: 'row',
         overflow: 'hidden',
-        elevation: 2,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.2)',
     },
     cardCancelled: {
-        opacity: 0.7,
-        backgroundColor: '#f5f5f5',
+        backgroundColor: 'rgba(0,0,0,0.2)',
     },
     indicatorBar: {
         width: 6,
@@ -222,10 +230,12 @@ const styles = StyleSheet.create({
     subject: {
         flex: 1,
         fontSize: 18,
+        color: '#fff',
+        fontWeight: 'bold',
     },
     textCancelled: {
         textDecorationLine: 'line-through',
-        color: '#95a5a6',
+        color: 'rgba(255,255,255,0.5)',
     },
     cancelledBadge: {
         backgroundColor: '#e74c3c',
@@ -246,7 +256,7 @@ const styles = StyleSheet.create({
         gap: 8,
     },
     detailText: {
-        color: '#7f8c8d',
+        color: 'rgba(255,255,255,0.8)',
         fontSize: 14,
     },
     eventContainer: {
@@ -260,10 +270,14 @@ const styles = StyleSheet.create({
     eventText: {
         fontWeight: 'bold',
         fontSize: 13,
+        color: '#fff',
     },
     emptyState: {
         alignItems: 'center',
         marginTop: 50,
-        opacity: 0.5,
+    },
+    emptyText: {
+        color: 'rgba(255,255,255,0.7)',
+        fontSize: 16,
     }
 });
