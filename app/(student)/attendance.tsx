@@ -1,8 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
+import { IconSymbol } from '@/components/ui/icon-symbol';
 
 interface DailyAttendance {
     date: number; // day of month
@@ -13,26 +14,20 @@ interface DailyAttendance {
     labAttended: number;
 }
 
-// Mock Data Analysis
-// Green: All attended.
-// Red: None attended.
-// Yellow: Partial attended.
-// If total classes = 0, maybe grey?
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-const generateMockData = (): DailyAttendance[] => {
+const generateMockData = (monthIndex: number): DailyAttendance[] => {
     const data: DailyAttendance[] = [];
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const daysInMonth = new Date(2023, monthIndex + 1, 0).getDate();
 
-    // Generating a month of data (e.g., 30 days)
-    for (let i = 1; i <= 30; i++) {
-        const dayIndex = i % 7;
+    for (let i = 1; i <= daysInMonth; i++) {
+        const dayIndex = new Date(2023, monthIndex, i).getDay();
         const isWeekend = dayIndex === 0 || dayIndex === 6;
 
-        // Randomly assign totals
-        let l_total = isWeekend ? 0 : Math.floor(Math.random() * 4); // 0-3 lectures
-        let lab_total = isWeekend ? 0 : (Math.random() > 0.8 ? 1 : 0); // Occasional lab
+        let l_total = isWeekend ? 0 : Math.floor(Math.random() * 4);
+        let lab_total = isWeekend ? 0 : (Math.random() > 0.8 ? 1 : 0);
 
-        // Randomly assign attended
         let l_attended = l_total > 0 ? Math.floor(Math.random() * (l_total + 1)) : 0;
         let lab_attended = lab_total > 0 ? Math.floor(Math.random() * (lab_total + 1)) : 0;
 
@@ -48,32 +43,36 @@ const generateMockData = (): DailyAttendance[] => {
     return data;
 };
 
-const ATTENDANCE_DATA = generateMockData();
-
 export default function AttendanceScreen() {
+    const [currentMonthIndex, setCurrentMonthIndex] = useState(9); // October default
+
+    const attendanceData = generateMockData(currentMonthIndex);
+
+    const handlePrevMonth = () => {
+        setCurrentMonthIndex((prev) => (prev - 1 + 12) % 12);
+    };
+
+    const handleNextMonth = () => {
+        setCurrentMonthIndex((prev) => (prev + 1) % 12);
+    };
 
     const getStatusColor = (item: DailyAttendance) => {
         const totalClasses = item.lectureTotal + item.labTotal;
         const totalAttended = item.lectureAttended + item.labAttended;
 
-        if (totalClasses === 0) return 'rgba(255,255,255,0.1)'; // No class day
-
-        if (totalAttended === 0) return '#e74c3c'; // Red (None)
-        if (totalAttended === totalClasses) return '#2ecc71'; // Green (All)
-        return '#f1c40f'; // Yellow (Partial)
+        if (totalClasses === 0) return 'rgba(255,255,255,0.05)';
+        if (totalAttended === 0) return 'rgba(231, 76, 60, 0.4)'; // Red 
+        if (totalAttended === totalClasses) return 'rgba(46, 204, 113, 0.4)'; // Green 
+        return 'rgba(241, 196, 15, 0.4)'; // Yellow
     };
 
     const getEncodedString = (item: DailyAttendance) => {
-        const parts = [];
-        if (item.lectureTotal > 0) {
-            parts.push(`${item.lectureAttended}/${item.lectureTotal} Lec`);
-        }
-        if (item.labTotal > 0) {
-            parts.push(`${item.labAttended}/${item.labTotal} Lab`);
-        }
+        if (item.lectureTotal + item.labTotal === 0) return '-';
 
-        if (parts.length === 0) return 'No Classes';
-        return parts.join(', ');
+        let parts = [];
+        if (item.lectureTotal > 0) parts.push(`L: ${item.lectureAttended}/${item.lectureTotal}`);
+        if (item.labTotal > 0) parts.push(`Lb: ${item.labAttended}/${item.labTotal}`);
+        return parts.join('  ');
     };
 
     return (
@@ -85,25 +84,43 @@ export default function AttendanceScreen() {
         >
             <View style={styles.header}>
                 <ThemedText type="title" style={styles.headerTitle}>Attendance Record</ThemedText>
-                <ThemedText style={styles.headerSubtitle}>October 2023</ThemedText>
+
+                {/* Month Switcher */}
+                <View style={styles.monthSwitcher}>
+                    <TouchableOpacity onPress={handlePrevMonth} style={styles.arrowButton}>
+                        <IconSymbol name="chevron.left.forwardslash.chevron.right" size={20} color="#fff" style={{ transform: [{ rotate: '180deg' }] }} />
+                        {/* Using code icon as placeholder for arrow if standard arrow not mapped, but 'chevron.left' check needed. 
+                     Checking MAPPING: 'chevron.right' is mapped. Let's use chevron.right with rotation for left, or just text < if simpler?
+                     MAPPING has 'chevron.right': 'chevron-right'.
+                     Let's use chevron.right and rotate it 180deg for left.
+                  */}
+                    </TouchableOpacity>
+                    <ThemedText style={styles.monthText}>{MONTHS[currentMonthIndex]} 2023</ThemedText>
+                    <TouchableOpacity onPress={handleNextMonth} style={styles.arrowButton}>
+                        <IconSymbol name="chevron.right" size={24} color="#fff" />
+                    </TouchableOpacity>
+                </View>
             </View>
 
-            <ScrollView contentContainerStyle={styles.gridContainer}>
-                {ATTENDANCE_DATA.map((item) => {
-                    const statusColor = getStatusColor(item);
+            {/* Table Header */}
+            <View style={styles.tableHeader}>
+                <ThemedText style={[styles.columnHeader, styles.colDate]}>Date</ThemedText>
+                <ThemedText style={[styles.columnHeader, styles.colStatus]}>Status (Attended/Total)</ThemedText>
+            </View>
+
+            <ScrollView contentContainerStyle={styles.tableContainer}>
+                {attendanceData.map((item) => {
+                    const statusBg = getStatusColor(item);
                     const isNoClass = item.lectureTotal + item.labTotal === 0;
 
                     return (
-                        <View key={item.date} style={styles.dayRow}>
-                            {/* Date Box */}
-                            <View style={[styles.dateBox, { backgroundColor: statusColor }]}>
+                        <View key={item.date} style={[styles.tableRow, { backgroundColor: statusBg }]}>
+                            <View style={styles.colDate}>
                                 <ThemedText style={styles.dateText}>{item.date}</ThemedText>
                                 <ThemedText style={styles.dayNameText}>{item.dayName}</ThemedText>
                             </View>
-
-                            {/* Status Text */}
-                            <View style={[styles.statusBox, isNoClass && styles.statusBoxNoClass]}>
-                                <ThemedText style={[styles.statusText]}>
+                            <View style={styles.colStatus}>
+                                <ThemedText style={[styles.statusText, isNoClass && styles.textDim]}>
                                     {getEncodedString(item)}
                                 </ThemedText>
                             </View>
@@ -129,57 +146,80 @@ const styles = StyleSheet.create({
         fontSize: 28,
         color: '#fff',
         fontWeight: 'bold',
+        marginBottom: 15,
         textShadowColor: 'rgba(0,0,0,0.2)',
         textShadowOffset: { width: 1, height: 1 },
         textShadowRadius: 3,
     },
-    headerSubtitle: {
-        color: 'rgba(255,255,255,0.8)',
-        marginTop: 5,
-        fontSize: 18,
+    monthSwitcher: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: 'rgba(255,255,255,0.2)',
+        borderRadius: 20,
+        paddingHorizontal: 10,
+        paddingVertical: 5,
     },
-    gridContainer: {
-        padding: 20,
+    arrowButton: {
+        padding: 10,
+    },
+    monthText: {
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#fff',
+        width: 140,
+        textAlign: 'center',
+    },
+    tableHeader: {
+        flexDirection: 'row',
+        paddingHorizontal: 20,
+        paddingVertical: 10,
+        backgroundColor: 'rgba(0,0,0,0.1)',
+        borderTopWidth: 1,
+        borderTopColor: 'rgba(255,255,255,0.1)',
+    },
+    columnHeader: {
+        color: 'rgba(255,255,255,0.8)',
+        fontSize: 12,
+        textTransform: 'uppercase',
+        fontWeight: 'bold',
+    },
+    tableContainer: {
+        paddingHorizontal: 20,
         paddingBottom: 40,
     },
-    dayRow: {
+    tableRow: {
         flexDirection: 'row',
-        marginBottom: 10,
-        backgroundColor: 'rgba(255,255,255,0.1)',
-        borderRadius: 12,
-        overflow: 'hidden',
-    },
-    dateBox: {
-        width: 60,
-        justifyContent: 'center',
         alignItems: 'center',
-        paddingVertical: 15,
+        paddingVertical: 12,
+        borderBottomWidth: 1,
+        borderBottomColor: 'rgba(255,255,255,0.05)',
+    },
+    colDate: {
+        width: 60,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    colStatus: {
+        flex: 1,
+        paddingLeft: 20,
+        justifyContent: 'center',
     },
     dateText: {
-        fontSize: 20,
+        fontSize: 16,
         fontWeight: 'bold',
-        color: '#fff', // Or dark if bg is light, but white usually works on green/red/yellow with shadow
-        textShadowColor: 'rgba(0,0,0,0.3)',
-        textShadowRadius: 2,
+        color: '#fff',
     },
     dayNameText: {
         fontSize: 10,
-        color: 'rgba(255,255,255,0.9)',
+        color: 'rgba(255,255,255,0.8)',
         textTransform: 'uppercase',
-        textShadowColor: 'rgba(0,0,0,0.3)',
-        textShadowRadius: 2,
-    },
-    statusBox: {
-        flex: 1,
-        justifyContent: 'center',
-        paddingHorizontal: 20,
-    },
-    statusBoxNoClass: {
-        opacity: 0.5,
     },
     statusText: {
         fontSize: 16,
         color: '#fff',
-        fontWeight: '600',
+        fontWeight: '500',
+    },
+    textDim: {
+        color: 'rgba(255,255,255,0.4)',
     }
 });

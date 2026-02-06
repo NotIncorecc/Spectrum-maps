@@ -58,6 +58,9 @@ export default function StudentDashboard() {
                                     <Image style={styles.avatarImage} source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }} />
                                 </View>
                                 <ThemedText style={styles.userName}>Alex Chen</ThemedText>
+                                <View style={styles.academicBadge}>
+                                    <ThemedText style={styles.academicText}>ECE • Sem 6 • CGPA: 8.9</ThemedText>
+                                </View>
                                 <TouchableOpacity>
                                     <IconSymbol name="chevron.right" size={24} color="white" />
                                 </TouchableOpacity>
@@ -215,7 +218,19 @@ const styles = StyleSheet.create({
         color: '#fff',
         fontWeight: 'bold',
         fontSize: 18,
+        marginBottom: 2,
+    },
+    academicBadge: {
+        backgroundColor: 'rgba(255,255,255,0.2)',
+        paddingHorizontal: 8,
+        paddingVertical: 2,
+        borderRadius: 10,
         marginBottom: 5,
+    },
+    academicText: {
+        color: 'rgba(255,255,255,0.9)',
+        fontSize: 10,
+        fontWeight: '600',
     },
     glassCard: {
         backgroundColor: 'rgba(255, 255, 255, 0.2)',
